@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f6f1e7;
+  --bg-soft: #fffaf0;
+  --ink: #141414;
+  --ink-muted: #3f3a36;
+  --border: #141414;
+  --yellow: #f5d547;
+  --purple: #8b5cf6;
+  --emerald: #34d399;
+  --danger: #ef4444;
+  --shadow: 4px 4px 0 0 #141414;
+  --shadow-sm: 2px 2px 0 0 #141414;
+  --radius: 0px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-accent-yellow: var(--yellow);
+  --color-accent-purple: var(--purple);
+  --color-accent-emerald: var(--emerald);
+  --color-danger: var(--danger);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --shadow-brutal: var(--shadow);
+  --shadow-brutal-sm: var(--shadow-sm);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), sans-serif;
+  background-image:
+    linear-gradient(rgba(20, 20, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+@layer components {
+  .nb-card {
+    @apply border-2 border-border bg-bg-soft shadow-brutal;
+  }
+
+  .nb-card-hover {
+    @apply transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#141414];
+  }
+
+  .nb-btn {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-border px-4 py-2 font-display font-semibold shadow-brutal-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal active:translate-x-0 active:translate-y-0 active:shadow-none disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .nb-btn-primary {
+    @apply bg-accent-yellow text-ink;
+  }
+
+  .nb-btn-secondary {
+    @apply bg-bg-soft text-ink;
+  }
+
+  .nb-btn-purple {
+    @apply bg-accent-purple text-white;
+  }
+
+  .nb-input {
+    @apply w-full border-2 border-border bg-white px-3 py-2 text-ink shadow-brutal-sm outline-none placeholder:text-ink-muted/60 focus:ring-0 focus:shadow-[3px_3px_0_0_#8b5cf6];
+  }
+
+  .nb-badge {
+    @apply inline-flex items-center gap-1 border-2 border-border px-2 py-0.5 text-xs font-bold uppercase tracking-wide;
+  }
+
+  .nb-table {
+    @apply w-full border-2 border-border bg-white;
+  }
+
+  .nb-table th {
+    @apply border-b-2 border-border bg-accent-yellow/40 px-3 py-2 text-left font-display text-sm font-bold;
+  }
+
+  .nb-table td {
+    @apply border-b border-border/30 px-3 py-2 text-sm;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
